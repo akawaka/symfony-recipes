@@ -1,0 +1,5 @@
+  * Create the administrator actions table:
+    <fg=blue>bin/console doctrine:migrations:migrate</>
+
+  * <fg=yellow>Grant the super admin role to at least one administrator</>, otherwise nobody can manage roles anymore:
+    <fg=blue>bin/console akawaka:security:grant-super-admin admin@example.com</>

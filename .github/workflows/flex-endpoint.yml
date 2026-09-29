@@ -1,0 +1,49 @@
+name: Update Flex endpoint
+
+on:
+    push:
+        branches:
+            - main
+
+permissions:
+    contents: write
+
+defaults:
+    run:
+        shell: bash
+
+jobs:
+    flex-update:
+        name: Update Flex endpoint
+        runs-on: ubuntu-latest
+
+        steps:
+            -
+                name: Checkout
+                uses: actions/checkout@v4
+                with:
+                    fetch-depth: 0
+
+            -
+                name: Install tools
+                run: |
+                    git config --global user.email ""
+                    git config --global user.name "github-action[bot]"
+                    cd .github
+                    wget -q -O recipes-checker.zip https://codeload.github.com/symfony-tools/recipes-checker/zip/refs/heads/main
+                    unzip -q recipes-checker.zip
+                    cd recipes-checker-main
+                    composer install --ansi --no-dev
+
+            -
+                name: Update Flex endpoint
+                run: |
+                    mkdir .github/flex-endpoint
+                    git ls-tree HEAD */*/* | php .github/recipes-checker-main/run generate:flex-endpoint ${{ github.repository }} main flex/main .github/flex-endpoint
+                    git switch flex/main 2>/dev/null || git switch --orphan flex/main
+                    git rm -q --ignore-unmatch '*.json'
+                    mv .github/flex-endpoint/*.json .
+                    git add *.json
+                    if [ -d .github/flex-endpoint/archived ]; then cp -a .github/flex-endpoint/archived . && git add archived/; fi
+                    git commit -m 'Update Flex endpoint' || true
+                    git push origin flex/main

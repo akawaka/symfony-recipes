@@ -1,0 +1,3 @@
+akawaka_sylius_security_admin:
+    resource: "@AkawakaSyliusSecurityPlugin/config/routes/admin.yaml"
+    prefix: /%sylius_admin.path_name%

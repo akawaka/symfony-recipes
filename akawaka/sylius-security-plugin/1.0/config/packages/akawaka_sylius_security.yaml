@@ -1,0 +1,8 @@
+# This file is loaded after _sylius.yaml, as required by the plugin configuration.
+imports:
+    - { resource: "@AkawakaSyliusSecurityPlugin/config/config.yaml" }
+
+# See https://github.com/akawaka/SyliusSecurityPlugin#configuration
+#akawaka_sylius_security:
+#    roles:
+#        ROLE_API_ACCESS: akawaka_sylius_security.ui.role.api_access
