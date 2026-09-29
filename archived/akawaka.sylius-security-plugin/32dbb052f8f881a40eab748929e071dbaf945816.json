@@ -1,0 +1,49 @@
+{
+    "manifests": {
+        "akawaka/sylius-security-plugin": {
+            "manifest": {
+                "bundles": {
+                    "AKAWAKA\\SyliusSecurityPlugin\\AkawakaSyliusSecurityPlugin": [
+                        "all"
+                    ]
+                },
+                "copy-from-recipe": {
+                    "config/": "%CONFIG_DIR%/"
+                },
+                "post-install-output": [
+                    "  * Create the administrator actions table:",
+                    "    <fg=blue>bin/console doctrine:migrations:migrate</>",
+                    "",
+                    "  * <fg=yellow>Grant the super admin role to at least one administrator</>, otherwise nobody can manage roles anymore:",
+                    "    <fg=blue>bin/console akawaka:security:grant-super-admin admin@example.com</>"
+                ]
+            },
+            "files": {
+                "config/packages/akawaka_sylius_security.yaml": {
+                    "contents": [
+                        "# This file is loaded after _sylius.yaml, as required by the plugin configuration.",
+                        "imports:",
+                        "    - { resource: \"@AkawakaSyliusSecurityPlugin/config/config.yaml\" }",
+                        "",
+                        "# See https://github.com/akawaka/SyliusSecurityPlugin#configuration",
+                        "#akawaka_sylius_security:",
+                        "#    roles:",
+                        "#        ROLE_API_ACCESS: akawaka_sylius_security.ui.role.api_access",
+                        ""
+                    ],
+                    "executable": false
+                },
+                "config/routes/akawaka_sylius_security.yaml": {
+                    "contents": [
+                        "akawaka_sylius_security_admin:",
+                        "    resource: \"@AkawakaSyliusSecurityPlugin/config/routes/admin.yaml\"",
+                        "    prefix: /%sylius_admin.path_name%",
+                        ""
+                    ],
+                    "executable": false
+                }
+            },
+            "ref": "32dbb052f8f881a40eab748929e071dbaf945816"
+        }
+    }
+}
