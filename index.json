@@ -1,6 +1,9 @@
 {
     "aliases": [],
     "recipes": {
+        "akawaka/sylius-cms-plugin": [
+            "1.0"
+        ],
         "akawaka/sylius-security-plugin": [
             "1.0"
         ]
