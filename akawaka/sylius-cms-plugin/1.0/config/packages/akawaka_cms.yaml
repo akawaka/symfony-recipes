@@ -1,0 +1,2 @@
+imports:
+    - { resource: '@AkawakaSyliusCMSPlugin/config/config.yaml' }
