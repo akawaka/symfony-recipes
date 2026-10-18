@@ -17,6 +17,7 @@ Symfony Flex recipes for the Akawaka packages.
 |---------|--------|
 | [akawaka/sylius-security-plugin](https://github.com/akawaka/SyliusSecurityPlugin) | [1.0](akawaka/sylius-security-plugin/1.0) |
 | [akawaka/sylius-cms-plugin](https://github.com/akawaka/SyliusCMSPlugin) | [1.0](akawaka/sylius-cms-plugin/1.0) |
+| [akawaka/sylius-mega-menu-plugin](https://github.com/akawaka/SyliusMegaMenuPlugin) | [1.0](akawaka/sylius-mega-menu-plugin/1.0) |
 
 ## Usage
 

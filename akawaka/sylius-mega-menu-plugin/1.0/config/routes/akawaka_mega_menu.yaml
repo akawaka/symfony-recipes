@@ -1,0 +1,2 @@
+akawaka_mega_menu_admin:
+    resource: '@AkawakaSyliusMegaMenuPlugin/config/routes/admin.yaml'
