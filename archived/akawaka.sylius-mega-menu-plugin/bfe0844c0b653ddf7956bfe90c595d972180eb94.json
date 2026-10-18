@@ -1,0 +1,46 @@
+{
+    "manifests": {
+        "akawaka/sylius-mega-menu-plugin": {
+            "manifest": {
+                "bundles": {
+                    "Akawaka\\SyliusMegaMenuPlugin\\AkawakaSyliusMegaMenuPlugin": [
+                        "all"
+                    ]
+                },
+                "copy-from-recipe": {
+                    "config/": "%CONFIG_DIR%/"
+                },
+                "post-install-output": [
+                    "  * Create the mega menu tables:",
+                    "    <fg=blue>bin/console doctrine:migrations:migrate</>",
+                    "",
+                    "  * <fg=yellow>Build the admin assets</>: add the hook picker to your admin Webpack Encore build and load it with Sylius Twig hooks,",
+                    "    see https://github.com/akawaka/SyliusMegaMenuPlugin#3-build-the-admin-assets",
+                    "    <fg=blue>yarn add @hotwired/stimulus</>",
+                    "",
+                    "  * In the admin, create a menu under <fg=yellow>Mega menus</> and attach it to a twig hook (placements).",
+                    "    A menu placed in <fg=yellow>sylius_shop.base.header.navbar</> replaces the native Sylius menu."
+                ]
+            },
+            "files": {
+                "config/packages/akawaka_mega_menu.yaml": {
+                    "contents": [
+                        "imports:",
+                        "    - { resource: '@AkawakaSyliusMegaMenuPlugin/config/config.yaml' }",
+                        ""
+                    ],
+                    "executable": false
+                },
+                "config/routes/akawaka_mega_menu.yaml": {
+                    "contents": [
+                        "akawaka_mega_menu_admin:",
+                        "    resource: '@AkawakaSyliusMegaMenuPlugin/config/routes/admin.yaml'",
+                        ""
+                    ],
+                    "executable": false
+                }
+            },
+            "ref": "bfe0844c0b653ddf7956bfe90c595d972180eb94"
+        }
+    }
+}

@@ -4,6 +4,9 @@
         "akawaka/sylius-cms-plugin": [
             "1.0"
         ],
+        "akawaka/sylius-mega-menu-plugin": [
+            "1.0"
+        ],
         "akawaka/sylius-security-plugin": [
             "1.0"
         ]
