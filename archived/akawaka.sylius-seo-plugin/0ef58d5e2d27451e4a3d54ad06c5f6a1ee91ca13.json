@@ -1,0 +1,47 @@
+{
+    "manifests": {
+        "akawaka/sylius-seo-plugin": {
+            "manifest": {
+                "bundles": {
+                    "Akawaka\\SyliusSEOPlugin\\AkawakaSyliusSEOPlugin": [
+                        "all"
+                    ]
+                },
+                "copy-from-recipe": {
+                    "config/": "%CONFIG_DIR%/"
+                },
+                "post-install-output": [
+                    "  * Create the SEO tables:",
+                    "    <fg=blue>bin/console doctrine:migrations:migrate</>",
+                    "",
+                    "  * <fg=yellow>Remove public/robots.txt and public/sitemap.xml</> if they exist: the web server would serve them instead of the plugin.",
+                    "",
+                    "  * Optional: set the title and description templates, the description length and the sitemap page size in <fg=yellow>config/packages/akawaka_seo.yaml</>,",
+                    "    see https://github.com/akawaka/SyliusSEOPlugin#configuration"
+                ]
+            },
+            "files": {
+                "config/packages/akawaka_seo.yaml": {
+                    "contents": [
+                        "imports:",
+                        "    - { resource: '@AkawakaSyliusSEOPlugin/config/config.yaml' }",
+                        ""
+                    ],
+                    "executable": false
+                },
+                "config/routes/akawaka_seo.yaml": {
+                    "contents": [
+                        "akawaka_seo_admin:",
+                        "    resource: '@AkawakaSyliusSEOPlugin/config/routes/admin.yaml'",
+                        "",
+                        "akawaka_seo_shop:",
+                        "    resource: '@AkawakaSyliusSEOPlugin/config/routes/shop.yaml'",
+                        ""
+                    ],
+                    "executable": false
+                }
+            },
+            "ref": "0ef58d5e2d27451e4a3d54ad06c5f6a1ee91ca13"
+        }
+    }
+}

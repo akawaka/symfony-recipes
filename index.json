@@ -9,6 +9,9 @@
         ],
         "akawaka/sylius-security-plugin": [
             "1.0"
+        ],
+        "akawaka/sylius-seo-plugin": [
+            "1.0"
         ]
     },
     "recipe-conflicts": [],

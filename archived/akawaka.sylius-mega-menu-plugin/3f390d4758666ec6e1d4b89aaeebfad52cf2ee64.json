@@ -14,9 +14,9 @@
                     "  * Create the mega menu tables:",
                     "    <fg=blue>bin/console doctrine:migrations:migrate</>",
                     "",
-                    "  * <fg=yellow>Build the admin assets</>: add the hook picker to your admin Webpack Encore build and load it with Sylius Twig hooks,",
+                    "  * <fg=yellow>Build the admin assets</>: add the hook picker and the items tree to your admin Webpack Encore build and load it with Sylius Twig hooks,",
                     "    see https://github.com/akawaka/SyliusMegaMenuPlugin#3-build-the-admin-assets",
-                    "    <fg=blue>yarn add @hotwired/stimulus</>",
+                    "    <fg=blue>yarn add @hotwired/stimulus sortablejs</>",
                     "",
                     "  * In the admin, create a menu under <fg=yellow>Mega menus</> and attach it to a twig hook (placements).",
                     "    A menu placed in <fg=yellow>sylius_shop.base.header.navbar</> replaces the native Sylius menu."
@@ -40,7 +40,7 @@
                     "executable": false
                 }
             },
-            "ref": "bfe0844c0b653ddf7956bfe90c595d972180eb94"
+            "ref": "3f390d4758666ec6e1d4b89aaeebfad52cf2ee64"
         }
     }
 }
