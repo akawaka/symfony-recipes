@@ -1,0 +1,8 @@
+{
+    "bundles": {
+        "Akawaka\\SyliusSEOPlugin\\AkawakaSyliusSEOPlugin": ["all"]
+    },
+    "copy-from-recipe": {
+        "config/": "%CONFIG_DIR%/"
+    }
+}

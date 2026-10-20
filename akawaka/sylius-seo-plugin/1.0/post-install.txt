@@ -1,0 +1,7 @@
+  * Create the SEO tables:
+    <fg=blue>bin/console doctrine:migrations:migrate</>
+
+  * <fg=yellow>Remove public/robots.txt and public/sitemap.xml</> if they exist: the web server would serve them instead of the plugin.
+
+  * Optional: set the title and description templates, the description length and the sitemap page size in <fg=yellow>config/packages/akawaka_seo.yaml</>,
+    see https://github.com/akawaka/SyliusSEOPlugin#configuration

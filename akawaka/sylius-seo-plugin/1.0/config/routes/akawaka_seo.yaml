@@ -1,0 +1,5 @@
+akawaka_seo_admin:
+    resource: '@AkawakaSyliusSEOPlugin/config/routes/admin.yaml'
+
+akawaka_seo_shop:
+    resource: '@AkawakaSyliusSEOPlugin/config/routes/shop.yaml'
