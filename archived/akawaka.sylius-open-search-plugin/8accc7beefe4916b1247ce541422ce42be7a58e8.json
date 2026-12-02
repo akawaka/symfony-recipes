@@ -1,0 +1,60 @@
+{
+    "manifests": {
+        "akawaka/sylius-open-search-plugin": {
+            "manifest": {
+                "bundles": {
+                    "AKAWAKA\\SyliusOpenSearchPlugin\\AKAWAKASyliusOpenSearchPlugin": [
+                        "all"
+                    ]
+                },
+                "copy-from-recipe": {
+                    "config/": "%CONFIG_DIR%/"
+                },
+                "env": {
+                    "OPENSEARCH_URL": "http://localhost:9200"
+                },
+                "post-install-output": [
+                    "  * Create the synonyms and facet blocks tables:",
+                    "    <fg=blue>bin/console doctrine:migrations:migrate</>",
+                    "",
+                    "  * <fg=yellow>Point the plugin to your OpenSearch server</>: OPENSEARCH_URL was added to your .env, and `docker compose up -d opensearch` starts a development server.",
+                    "    In production enable the security plugin and set connection.username, connection.password and connection.ssl_verification,",
+                    "    see https://github.com/akawaka/SyliusOpenSearchPlugin#configuration-reference",
+                    "",
+                    "  * Build the indices (one per channel and locale):",
+                    "    <fg=blue>bin/console akawaka:opensearch:reindex</>",
+                    "",
+                    "  * <fg=yellow>Add the frontend entrypoint</> (autocomplete) to your shop bundle, it needs @hotwired/stimulus,",
+                    "    see https://github.com/akawaka/SyliusOpenSearchPlugin#frontend-assets",
+                    "    <fg=blue>yarn add @hotwired/stimulus</>"
+                ]
+            },
+            "files": {
+                "config/packages/akawaka_sylius_open_search.yaml": {
+                    "contents": [
+                        "imports:",
+                        "    - { resource: \"@AKAWAKASyliusOpenSearchPlugin/config/config.yaml\" }",
+                        ""
+                    ],
+                    "executable": false
+                },
+                "config/routes/akawaka_sylius_open_search.yaml": {
+                    "contents": [
+                        "akawaka_sylius_open_search_shop:",
+                        "    resource: \"@AKAWAKASyliusOpenSearchPlugin/config/routes/shop.yaml\"",
+                        "    prefix: /{_locale}",
+                        "    requirements:",
+                        "        _locale: ^[A-Za-z]{2,4}(_([A-Za-z]{4}|[0-9]{3}))?(_([A-Za-z]{2}|[0-9]{3}))?$",
+                        "",
+                        "akawaka_sylius_open_search_admin:",
+                        "    resource: \"@AKAWAKASyliusOpenSearchPlugin/config/routes/admin.yaml\"",
+                        "    prefix: /%sylius_admin.path_name%",
+                        ""
+                    ],
+                    "executable": false
+                }
+            },
+            "ref": "8accc7beefe4916b1247ce541422ce42be7a58e8"
+        }
+    }
+}

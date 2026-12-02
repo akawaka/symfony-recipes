@@ -7,6 +7,9 @@
         "akawaka/sylius-mega-menu-plugin": [
             "1.0"
         ],
+        "akawaka/sylius-open-search-plugin": [
+            "1.0"
+        ],
         "akawaka/sylius-security-plugin": [
             "1.0"
         ],
