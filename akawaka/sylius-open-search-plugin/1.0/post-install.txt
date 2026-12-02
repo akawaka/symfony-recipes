@@ -1,0 +1,13 @@
+  * Create the synonyms and facet blocks tables:
+    <fg=blue>bin/console doctrine:migrations:migrate</>
+
+  * <fg=yellow>Point the plugin to your OpenSearch server</>: OPENSEARCH_URL was added to your .env, and `docker compose up -d opensearch` starts a development server.
+    In production enable the security plugin and set connection.username, connection.password and connection.ssl_verification,
+    see https://github.com/akawaka/SyliusOpenSearchPlugin#configuration-reference
+
+  * Build the indices (one per channel and locale):
+    <fg=blue>bin/console akawaka:opensearch:reindex</>
+
+  * <fg=yellow>Add the frontend entrypoint</> (autocomplete) to your shop bundle, it needs @hotwired/stimulus,
+    see https://github.com/akawaka/SyliusOpenSearchPlugin#frontend-assets
+    <fg=blue>yarn add @hotwired/stimulus</>

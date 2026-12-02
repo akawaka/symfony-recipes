@@ -19,6 +19,7 @@ Symfony Flex recipes for the Akawaka packages.
 | [akawaka/sylius-cms-plugin](https://github.com/akawaka/SyliusCMSPlugin) | [1.0](akawaka/sylius-cms-plugin/1.0) |
 | [akawaka/sylius-mega-menu-plugin](https://github.com/akawaka/SyliusMegaMenuPlugin) | [1.0](akawaka/sylius-mega-menu-plugin/1.0) |
 | [akawaka/sylius-seo-plugin](https://github.com/akawaka/SyliusSEOPlugin) | [1.0](akawaka/sylius-seo-plugin/1.0) |
+| [akawaka/sylius-open-search-plugin](https://github.com/akawaka/SyliusOpenSearchPlugin) | [1.0](akawaka/sylius-open-search-plugin/1.0) |
 
 ## Usage
 

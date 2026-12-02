@@ -1,0 +1,2 @@
+imports:
+    - { resource: "@AKAWAKASyliusOpenSearchPlugin/config/config.yaml" }

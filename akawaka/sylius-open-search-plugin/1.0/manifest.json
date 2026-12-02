@@ -1,0 +1,11 @@
+{
+    "bundles": {
+        "AKAWAKA\\SyliusOpenSearchPlugin\\AKAWAKASyliusOpenSearchPlugin": ["all"]
+    },
+    "copy-from-recipe": {
+        "config/": "%CONFIG_DIR%/"
+    },
+    "env": {
+        "OPENSEARCH_URL": "http://localhost:9200"
+    }
+}
