@@ -1,6 +1,6 @@
 {
     "bundles": {
-        "Akawaka\\SyliusCMSPlugin\\AkawakaSyliusCMSPlugin": ["all"]
+        "AKAWAKA\\SyliusCMSPlugin\\AkawakaSyliusCMSPlugin": ["all"]
     },
     "copy-from-recipe": {
         "config/": "%CONFIG_DIR%/"
