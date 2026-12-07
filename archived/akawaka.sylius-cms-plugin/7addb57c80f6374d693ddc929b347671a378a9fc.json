@@ -3,7 +3,7 @@
         "akawaka/sylius-cms-plugin": {
             "manifest": {
                 "bundles": {
-                    "Akawaka\\SyliusCMSPlugin\\AkawakaSyliusCMSPlugin": [
+                    "AKAWAKA\\SyliusCMSPlugin\\AkawakaSyliusCMSPlugin": [
                         "all"
                     ]
                 },
@@ -16,7 +16,7 @@
                     "",
                     "  * <fg=yellow>Build the admin assets</>: add the page builder to your admin Webpack Encore build and load it with Sylius Twig hooks,",
                     "    see https://github.com/akawaka/SyliusCMSPlugin#3-build-the-admin-assets",
-                    "    <fg=blue>yarn add @hotwired/stimulus sortablejs suneditor</>"
+                    "    <fg=blue>yarn add @hotwired/stimulus cropperjs@^1.6 sortablejs suneditor</>"
                 ]
             },
             "files": {
@@ -40,7 +40,7 @@
                     "executable": false
                 }
             },
-            "ref": "2a70bc45e3fec40e2332dd1745e70a74851c6ba9"
+            "ref": "7addb57c80f6374d693ddc929b347671a378a9fc"
         }
     }
 }
